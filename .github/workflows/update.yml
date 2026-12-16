@@ -1,0 +1,31 @@
+name: Update ACE source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['update.py', 'test_update.py', '.github/workflows/update.yml']
+  schedule:
+    - cron: '23 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: ace-source
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test generator
+        run: python3 -m unittest -v test_update.py
+      - name: Generate catalogue
+        run: python3 update.py
+      - name: Publish if changed
+        run: |
+          git add apps.json icons/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update ACE source from upstream releases'
+          git push origin HEAD:main
