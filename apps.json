@@ -1,0 +1,131 @@
+{
+  "name": "ACE Source (unofficial)",
+  "subtitle": "YTKACE + YTMACE",
+  "description": "Personal catalogue; links to original itzzace GitHub release assets, without repackaging.",
+  "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/ytkace.png",
+  "tintColor": "#E02737",
+  "nsfw": false,
+  "apps": [
+    {
+      "name": "YTKACE",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "developerName": "itzzace",
+      "subtitle": "YouTube",
+      "localizedDescription": "Unofficial catalogue entry linking directly to the original YTKACE release.",
+      "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/ytkace.png",
+      "tintColor": "#E02737",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "21.50.4",
+          "buildVersion": "21.50.4",
+          "marketingVersion": "v1.2.2",
+          "date": "2026-12-13T21:15:42Z",
+          "localizedDescription": "YTKACE v1.2.2. See upstream release: https://github.com/itzzace/ytkace/releases/tag/v1.2.2",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
+          "size": 146182910,
+          "sha256": "6f12f3fe82c502b6b31543a9ab62ecf1de3fdb6d5a92f224a0d9b4ba3631345b",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "application-identifier",
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.coremedia.allow-alternate-video-decoder-selection",
+          "com.apple.developer.declared-age-range",
+          "com.apple.developer.device-information.user-assigned-device-name",
+          "com.apple.developer.group-session",
+          "com.apple.developer.networking.multicast",
+          "com.apple.developer.networking.wifi-info",
+          "com.apple.developer.siri",
+          "com.apple.developer.storekit.request-data",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.security.application-groups",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "This lets you add your own audio files to your videos.",
+          "NSBluetoothPeripheralUsageDescription": "YouTube needs bluetooth access to scan for nearby Cast devices.",
+          "NSCameraUsageDescription": "This lets you create videos using the app.",
+          "NSContactsUsageDescription": "Your contacts will be sent to YouTube servers to help you find friends to share videos with.",
+          "NSLocalNetworkUsageDescription": "Access to your network allows YouTube to discover and connect to devices such as your TV.",
+          "NSLocationWhenInUseUsageDescription": "This enables local content discovery, improved recommendations, and enhanced search results.",
+          "NSMicrophoneUsageDescription": "This lets you include audio with your videos and search using your voice.",
+          "NSPhotoLibraryUsageDescription": "This lets you upload media you've already created.",
+          "NSUserTrackingUsageDescription": "To personalize ads and provide ad measurement, YouTube will link activity from this app with activity from non-Google apps and websites."
+        }
+      }
+    },
+    {
+      "name": "YTMACE",
+      "bundleIdentifier": "com.google.ios.youtubemusic",
+      "developerName": "itzzace",
+      "subtitle": "YouTube Music",
+      "localizedDescription": "Unofficial catalogue entry linking directly to the original YTMACE release.",
+      "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/ytmace.png",
+      "tintColor": "#E02737",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "9.50.2",
+          "buildVersion": "9.50.2",
+          "marketingVersion": "v0.1.4",
+          "date": "2026-12-13T21:39:42Z",
+          "localizedDescription": "YTMACE v0.1.4. See upstream release: https://github.com/itzzace/ytmace/releases/tag/v0.1.4",
+          "downloadURL": "https://github.com/itzzace/ytmace/releases/download/v0.1.4/YTMACE_0.1.4_YouTubeMusic_9.50.2.ipa",
+          "size": 105209684,
+          "sha256": "a919724d66f603e9ae9bd7ba22800bef8a10638f8eb2581591a5e0d268e0e3f2",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "application-identifier",
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.carplay-audio",
+          "com.apple.developer.coremedia.allow-alternate-video-decoder-selection",
+          "com.apple.developer.mediasetup",
+          "com.apple.developer.networking.multicast",
+          "com.apple.developer.networking.wifi-info",
+          "com.apple.developer.siri",
+          "com.apple.security.application-groups",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "YouTube Music uses Bluetooth to locate and connect to Chromecast and other devices.",
+          "NSBluetoothPeripheralUsageDescription": "YouTube Music uses Bluetooth to locate and connect to Chromecast and other devices.",
+          "NSCameraUsageDescription": "To take a profile picture, allow YouTube Music to access your camera.",
+          "NSContactsUsageDescription": "This will allow you to invite your family into your membership plan.",
+          "NSLocalNetworkUsageDescription": "Access to your network allows YouTube Music to discover and connect to devices such as your TV.",
+          "NSMicrophoneUsageDescription": "This lets you include audio with your videos.",
+          "NSPhotoLibraryAddUsageDescription": "To save images, allow YouTube Music to access your photo library.",
+          "NSPhotoLibraryUsageDescription": "To choose a profile picture, allow YouTube Music to access your photos."
+        }
+      }
+    }
+  ],
+  "news": [
+    {
+      "title": "YTKACE v1.2.2",
+      "identifier": "ytkace-v1.2.2-6f12f3fe82c5",
+      "caption": "New upstream release. If Update is unavailable, check the internal app version/build.",
+      "date": "2026-12-13T21:15:42Z",
+      "notify": true,
+      "url": "https://github.com/itzzace/ytkace/releases/tag/v1.2.2",
+      "appID": "com.google.ios.youtube"
+    },
+    {
+      "title": "YTMACE v0.1.4",
+      "identifier": "ytmace-v0.1.4-a919724d66f6",
+      "caption": "New upstream release. If Update is unavailable, check the internal app version/build.",
+      "date": "2026-12-13T21:39:42Z",
+      "notify": true,
+      "url": "https://github.com/itzzace/ytmace/releases/tag/v0.1.4",
+      "appID": "com.google.ios.youtubemusic"
+    }
+  ]
+}
