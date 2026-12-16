@@ -2,7 +2,7 @@
   "name": "ACE Source (unofficial)",
   "subtitle": "YTKACE + YTMACE",
   "description": "Personal catalogue; links to original itzzace GitHub release assets, without repackaging.",
-  "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/ytkace.png",
+  "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/source-v2.png",
   "tintColor": "#E02737",
   "nsfw": false,
   "apps": [
@@ -12,7 +12,7 @@
       "developerName": "itzzace",
       "subtitle": "YouTube",
       "localizedDescription": "Unofficial catalogue entry linking directly to the original YTKACE release.",
-      "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/ytkace.png",
+      "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/ytkace-v2.png",
       "tintColor": "#E02737",
       "category": "entertainment",
       "versions": [
@@ -65,7 +65,7 @@
       "developerName": "itzzace",
       "subtitle": "YouTube Music",
       "localizedDescription": "Unofficial catalogue entry linking directly to the original YTMACE release.",
-      "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/ytmace.png",
+      "iconURL": "https://raw.githubusercontent.com/MrR0D0LFIN/ace-source/main/icons/ytmace-v2.png",
       "tintColor": "#E02737",
       "category": "entertainment",
       "versions": [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build an unofficial AltStore Classic source from verified upstream IPA assets."""
-import hashlib, json, os, pathlib, plistlib, re, struct, tempfile, urllib.request, zipfile, zlib
+import hashlib, json, os, pathlib, plistlib, re, struct, tempfile, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PROJECTS = (
@@ -114,11 +114,11 @@ def generate(base_url):
         tag = release['tag_name']; published=release['published_at']
         version = {'version':str(info['CFBundleShortVersionString']), 'buildVersion':str(info['CFBundleVersion']), 'marketingVersion':tag, 'date':published, 'localizedDescription':f'{name} {tag}. See upstream release: {release["html_url"]}', 'downloadURL':asset['browser_download_url'], 'size':size, 'sha256':digest}
         if info.get('MinimumOSVersion'): version['minOSVersion']=str(info['MinimumOSVersion'])
-        apps.append({'name':name,'bundleIdentifier':bundle,'developerName':'itzzace','subtitle':'YouTube' if repo=='ytkace' else 'YouTube Music','localizedDescription':f'Unofficial catalogue entry linking directly to the original {name} release.','iconURL':f'{base_url}/icons/{repo}.png','tintColor':'#E02737','category':'entertainment','versions':[version],'appPermissions':permissions})
+        apps.append({'name':name,'bundleIdentifier':bundle,'developerName':'itzzace','subtitle':'YouTube' if repo=='ytkace' else 'YouTube Music','localizedDescription':f'Unofficial catalogue entry linking directly to the original {name} release.','iconURL':f'{base_url}/icons/{repo}-v2.png','tintColor':'#E02737','category':'entertainment','versions':[version],'appPermissions':permissions})
         news.append({'title':f'{name} {tag}', 'identifier':f'{repo}-{tag}-{digest[:12]}','caption':'New upstream release. If Update is unavailable, check the internal app version/build.','date':published,'notify':True,'url':release['html_url'],'appID':bundle})
         print(f'{name}: {tag}, app {version["version"]} ({version["buildVersion"]}), {size} bytes',flush=True)
     validate(apps)
-    return {'name':'ACE Source (unofficial)','subtitle':'YTKACE + YTMACE','description':'Personal catalogue; links to original itzzace GitHub release assets, without repackaging.','iconURL':f'{base_url}/icons/ytkace.png','tintColor':'#E02737','nsfw':False,'apps':apps,'news':news}
+    return {'name':'ACE Source (unofficial)','subtitle':'YTKACE + YTMACE','description':'Personal catalogue; links to original itzzace GitHub release assets, without repackaging.','iconURL':f'{base_url}/icons/source-v2.png','tintColor':'#E02737','nsfw':False,'apps':apps,'news':news}
 
 def validate(apps):
     ids = [a['bundleIdentifier'] for a in apps]
@@ -128,23 +128,12 @@ def validate(apps):
         if not all(v.get(k) for k in ('version','buildVersion','date','downloadURL','size')): raise ValueError('Incomplete version')
         if 'appPermissions' not in a: raise ValueError('Missing permissions')
 
-def write_icons():
-    # Independent catalogue artwork, not copies of official icons.
-    def chunk(kind, data):
-        return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
-    folder=ROOT/'icons'; folder.mkdir(exist_ok=True)
-    for name in ('ytkace','ytmace'):
-        rows=[]
-        for y in range(128):
-            row=bytearray([0])
-            for x in range(128):
-                d=(x-64)**2+(y-64)**2
-                play=45<=x<=85 and abs(y-64)<= (85-x)*0.65
-                ring=name=='ytmace' and 32**2<=d<=36**2
-                row.extend((255,255,255) if play or ring else (208,31,49))
-            rows.append(row)
-        png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',128,128,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows)))+chunk(b'IEND',b'')
-        (folder/(name+'.png')).write_bytes(png)
+def check_icons():
+    # Preserve approved artwork across scheduled updates.
+    for name in ('source', 'ytkace', 'ytmace'):
+        path = ROOT / 'icons' / (name + '-v2.png')
+        if not path.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):
+            raise ValueError('Invalid catalogue icon: ' + name)
 
 def main():
     repo=os.environ.get('GITHUB_REPOSITORY','')
@@ -152,7 +141,7 @@ def main():
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repo): raise SystemExit('Set GITHUB_REPOSITORY=owner/repo')
     if branch!='main': raise SystemExit('Run on main')
     result=generate(f'https://raw.githubusercontent.com/{repo}/main')
-    write_icons()
+    check_icons()
     temp=ROOT/'apps.json.tmp'
     temp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     temp.replace(ROOT/'apps.json')
