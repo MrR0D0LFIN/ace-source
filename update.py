@@ -114,11 +114,11 @@ def generate(base_url):
         tag = release['tag_name']; published=release['published_at']
         version = {'version':str(info['CFBundleShortVersionString']), 'buildVersion':str(info['CFBundleVersion']), 'marketingVersion':tag, 'date':published, 'localizedDescription':f'{name} {tag}. See upstream release: {release["html_url"]}', 'downloadURL':asset['browser_download_url'], 'size':size, 'sha256':digest}
         if info.get('MinimumOSVersion'): version['minOSVersion']=str(info['MinimumOSVersion'])
-        apps.append({'name':name,'bundleIdentifier':bundle,'developerName':'itzzace','subtitle':'YouTube' if repo=='ytkace' else 'YouTube Music','localizedDescription':f'Unofficial catalogue entry linking directly to the original {name} release.','iconURL':f'{base_url}/icons/{repo}-v2.png','tintColor':'#E02737','category':'entertainment','versions':[version],'appPermissions':permissions})
+        apps.append({'name':name,'bundleIdentifier':bundle,'developerName':'itzzace','subtitle':'YouTube' if repo=='ytkace' else 'YouTube Music','localizedDescription':f'Unofficial catalogue entry linking directly to the original {name} release.','iconURL':f'{base_url}/icons/{repo}-v3.png','tintColor':'#E02737','category':'entertainment','versions':[version],'appPermissions':permissions})
         news.append({'title':f'{name} {tag}', 'identifier':f'{repo}-{tag}-{digest[:12]}','caption':'New upstream release. If Update is unavailable, check the internal app version/build.','date':published,'notify':True,'url':release['html_url'],'appID':bundle})
         print(f'{name}: {tag}, app {version["version"]} ({version["buildVersion"]}), {size} bytes',flush=True)
     validate(apps)
-    return {'name':'ACE Source (unofficial)','subtitle':'YTKACE + YTMACE','description':'Personal catalogue; links to original itzzace GitHub release assets, without repackaging.','iconURL':f'{base_url}/icons/source-v2.png','tintColor':'#E02737','nsfw':False,'apps':apps,'news':news}
+    return {'name':'ACE Source (unofficial)','subtitle':'YTKACE + YTMACE','description':'Personal catalogue; links to original itzzace GitHub release assets, without repackaging.','iconURL':f'{base_url}/icons/source-v3.png','tintColor':'#E02737','nsfw':False,'apps':apps,'news':news}
 
 def validate(apps):
     ids = [a['bundleIdentifier'] for a in apps]
@@ -131,7 +131,7 @@ def validate(apps):
 def check_icons():
     # Preserve approved artwork across scheduled updates.
     for name in ('source', 'ytkace', 'ytmace'):
-        path = ROOT / 'icons' / (name + '-v2.png')
+        path = ROOT / 'icons' / (name + '-v3.png')
         if not path.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):
             raise ValueError('Invalid catalogue icon: ' + name)
 
