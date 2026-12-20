@@ -70,14 +70,14 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "9.50.2",
-          "buildVersion": "9.50.2",
-          "marketingVersion": "v0.1.4",
-          "date": "2026-12-13T21:39:42Z",
-          "localizedDescription": "YTMACE v0.1.4. See upstream release: https://github.com/itzzace/ytmace/releases/tag/v0.1.4",
-          "downloadURL": "https://github.com/itzzace/ytmace/releases/download/v0.1.4/YTMACE_0.1.4_YouTubeMusic_9.50.2.ipa",
-          "size": 105209684,
-          "sha256": "a919724d66f603e9ae9bd7ba22800bef8a10638f8eb2581591a5e0d268e0e3f2",
+          "version": "9.51.1",
+          "buildVersion": "9.51.1",
+          "marketingVersion": "v0.2.0",
+          "date": "2026-12-19T21:58:14Z",
+          "localizedDescription": "YTMACE v0.2.0. See upstream release: https://github.com/itzzace/ytmace/releases/tag/v0.2.0",
+          "downloadURL": "https://github.com/itzzace/ytmace/releases/download/v0.2.0/YTMACE_0.2.0_YouTubeMusic_9.51.1.ipa",
+          "size": 106334662,
+          "sha256": "11a4015520e70e0f253b915c64715722bcae2e28d9290d6850eb98ec99f868ba",
           "minOSVersion": "17.0"
         }
       ],
@@ -119,12 +119,12 @@
       "appID": "com.google.ios.youtube"
     },
     {
-      "title": "YTMACE v0.1.4",
-      "identifier": "ytmace-v0.1.4-a919724d66f6",
+      "title": "YTMACE v0.2.0",
+      "identifier": "ytmace-v0.2.0-11a4015520e7",
       "caption": "New upstream release. If Update is unavailable, check the internal app version/build.",
-      "date": "2026-12-13T21:39:42Z",
+      "date": "2026-12-19T21:58:14Z",
       "notify": true,
-      "url": "https://github.com/itzzace/ytmace/releases/tag/v0.1.4",
+      "url": "https://github.com/itzzace/ytmace/releases/tag/v0.2.0",
       "appID": "com.google.ios.youtubemusic"
     }
   ]
