@@ -17,14 +17,14 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "21.50.4",
-          "buildVersion": "21.50.4",
-          "marketingVersion": "v1.2.2",
-          "date": "2026-12-13T21:15:42Z",
-          "localizedDescription": "YTKACE v1.2.2. See upstream release: https://github.com/itzzace/ytkace/releases/tag/v1.2.2",
-          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
-          "size": 146182910,
-          "sha256": "6f12f3fe82c502b6b31543a9ab62ecf1de3fdb6d5a92f224a0d9b4ba3631345b",
+          "version": "21.51.1",
+          "buildVersion": "21.51.1",
+          "marketingVersion": "v1.3.0",
+          "date": "2026-12-21T20:15:04Z",
+          "localizedDescription": "YTKACE v1.3.0. See upstream release: https://github.com/itzzace/ytkace/releases/tag/v1.3.0",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.3.0/YTKACE_1.3.0_YouTube_21.51.1.ipa",
+          "size": 146933347,
+          "sha256": "064272d041311f8c13a121dd0aeb674176642dc7207cbe826044bded28018375",
           "minOSVersion": "17.0"
         }
       ],
@@ -110,12 +110,12 @@
   ],
   "news": [
     {
-      "title": "YTKACE v1.2.2",
-      "identifier": "ytkace-v1.2.2-6f12f3fe82c5",
+      "title": "YTKACE v1.3.0",
+      "identifier": "ytkace-v1.3.0-064272d04131",
       "caption": "New upstream release. If Update is unavailable, check the internal app version/build.",
-      "date": "2026-12-13T21:15:42Z",
+      "date": "2026-12-21T20:15:04Z",
       "notify": true,
-      "url": "https://github.com/itzzace/ytkace/releases/tag/v1.2.2",
+      "url": "https://github.com/itzzace/ytkace/releases/tag/v1.3.0",
       "appID": "com.google.ios.youtube"
     },
     {
